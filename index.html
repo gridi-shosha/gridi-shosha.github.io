@@ -676,8 +676,16 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 let dismissed = false; try{ dismissed = localStorage.getItem('gridi-install')==='no'; }catch{}
 if(web && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(web && !standalone && !dismissed){
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(ios){ $('installText').textContent = 'בספארי: לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז "הוספה למסך הבית".'; $('install').hidden = false; }
+  // ההסבר מופיע תמיד, לפי סוג המכשיר. אם הדפדפן מאפשר, מופיע גם כפתור התקנה ישיר.
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(ua);
+  $('installText').textContent =
+      inApp ? 'קודם פותחים את הקישור בדפדפן: בתפריט למעלה (שלוש נקודות או חץ) בוחרים "פתיחה בדפדפן". שם אפשר להוסיף למסך הבית.'
+    : ios   ? 'בספארי: לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), גוללים ובוחרים "הוספה למסך הבית".'
+    : /android/i.test(ua) ? 'ב־Chrome: לוחצים על שלוש הנקודות למעלה, ובוחרים "הוספה למסך הבית" או "התקנת אפליקציה".'
+    : 'במחשב: בשורת הכתובת של Chrome או Edge יש סמל התקנה (מסך עם חץ). לוחצים עליו ובוחרים "התקנה".';
+  $('install').hidden = false;
   addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); const ask = e;
     $('installText').textContent = 'ככה הכלי נפתח כמו אפליקציה, בלחיצה אחת, וגם בלי אינטרנט.';
