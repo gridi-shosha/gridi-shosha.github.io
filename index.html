@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>גרידי</title>
+<meta name="description" content="מעלים תמונת רפרנס, ומקבלים רפרנס עם גריד ודף גריד ריק במידות מדויקות, מוכנים להדפסה.">
+<meta property="og:title" content="גרידי: גריד מדויק לכל ציור, בלי לשבת עם סרגל">
+<meta property="og:description" content="מעלים תמונת רפרנס, ומקבלים רפרנס עם גריד ודף גריד ריק במידות מדויקות, מוכנים להדפסה.">
+<meta property="og:image" content="https://gridi-shosha.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gridi-shosha.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#B4616B">
 <link rel="icon" href="icon-192.png">
@@ -246,6 +255,7 @@ svg text{direction:ltr;unicode-bidi:embed}
 
 <section id="install" hidden>
   <b>רוצה את גרידי במסך הבית?</b>
+  <p>ככה גרידי נפתח כמו אפליקציה, בלחיצה אחת, ועובד גם בלי אינטרנט: אפשר להעלות תמונה, להכין גריד ולהדפיס, כל עוד המדפסת מחוברת למחשב או לרשת הביתית.</p>
   <p id="installText"></p>
   <button id="installBtn" class="main" hidden>הוספה למסך הבית</button>
   <button id="installClose">לא עכשיו</button>
@@ -688,7 +698,6 @@ if(web && !standalone && !dismissed){
   $('install').hidden = false;
   addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); const ask = e;
-    $('installText').textContent = 'ככה הכלי נפתח כמו אפליקציה, בלחיצה אחת, וגם בלי אינטרנט.';
     $('installBtn').hidden = false; $('install').hidden = false;
     $('installBtn').onclick = async () => { ask.prompt(); await ask.userChoice.catch(()=>{}); $('install').hidden = true; };
   });
